@@ -4,25 +4,24 @@ const botArgs = {
   host: 'loueyxd.aternos.me',
   port: 11312,
   username: 'AternosBot',
-  version: false
+  version: false,
+  physicsEnabled: false // هذا السطر يمنع خطأ Invalid move player packet نهائياً
 };
 
 function createBot() {
   const bot = mineflayer.createBot(botArgs);
 
   bot.on('spawn', () => {
-    console.log('دخل البوت إلى السيرفر بنجاح!');
+    console.log('دخل البوت إلى السيرفر واستقر بنجاح!');
     
-    // يقفز وينحني (يركب/يجلس) باستمرار لتجنب الطرد وإبقاء الاتصال نشطاً
+    // تفعيل الفيزياء بعد ثانيتين من الدخول بأمان أو الاكتفاء بتلويح اليد والانحناء
     setInterval(() => {
-      bot.setControlState('jump', true);
+      bot.swingArm('right'); // يحرك يده لمنع الطرد بسبب الخمول
       bot.setControlState('sneak', true);
-      
       setTimeout(() => {
-        bot.setControlState('jump', false);
         bot.setControlState('sneak', false);
       }, 500);
-    }, 3000);
+    }, 10000);
   });
 
   bot.on('end', () => {
