@@ -1,10 +1,10 @@
 const mineflayer = require('mineflayer');
 
 const botArgs = {
-  host: 'loueyxd.aternos.me'
+  host: 'loueyxd.aternos.me',
   port: 11312,
-  username: 'aternos bot',
-  version: false 
+  username: 'AternosBot',
+  version: false
 };
 
 function createBot() {
