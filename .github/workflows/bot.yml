@@ -1,0 +1,25 @@
+name: Run Aternos Bot
+
+on:
+  workflow_dispatch: # لتشغيل البوت يدوياً وقتما تشاء
+  schedule:
+    - cron: '0 */5 * * *' # يعيد تشغيل البوت تلقائياً كل 5 ساعات
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330 # يعمل لمدة 5 ساعات ونصف في كل جلسة
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Start Bot
+        run: node index.js
