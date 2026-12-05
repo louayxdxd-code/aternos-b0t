@@ -1,10 +1,10 @@
 const mineflayer = require('mineflayer');
 
 const botArgs = {
-  host: 'loueyxd.aternos.me', // بدون المنفذ
-  port: 11312, // ضع رقم المنفذ (Port) الخاص بسيرفرك
+  host: 'loueyxd.aternos.me'
+  port: 11312,
   username: 'aternos bot',
-  version: false // أو اكتب إصدار السيرفر مثل '1.20.4'
+  version: false 
 };
 
 function createBot() {
