@@ -1,11 +1,15 @@
 const mineflayer = require('mineflayer');
 
+// منع توقف البوت عند وصول رسالة شات غير مفهومة من السيرفر
+process.on('uncaughtException', (err) => console.log('تم تجاهل خطأ غير متوقع:', err.message));
+
 const botArgs = {
   host: 'loueyxd.aternos.me',
   port: 11312,
   username: 'AternosBot',
   version: false,
-  physicsEnabled: false // هذا السطر يمنع خطأ Invalid move player packet نهائياً
+  physicsEnabled: false,
+  hideErrors: true // يتجاهل أخطاء الشات تلقائياً
 };
 
 function createBot() {
@@ -13,10 +17,8 @@ function createBot() {
 
   bot.on('spawn', () => {
     console.log('دخل البوت إلى السيرفر واستقر بنجاح!');
-    
-    // تفعيل الفيزياء بعد ثانيتين من الدخول بأمان أو الاكتفاء بتلويح اليد والانحناء
     setInterval(() => {
-      bot.swingArm('right'); // يحرك يده لمنع الطرد بسبب الخمول
+      bot.swingArm('right');
       bot.setControlState('sneak', true);
       setTimeout(() => {
         bot.setControlState('sneak', false);
@@ -29,7 +31,7 @@ function createBot() {
     setTimeout(createBot, 10000);
   });
 
-  bot.on('error', (err) => console.log('خطأ:', err));
+  bot.on('error', (err) => console.log('خطأ:', err.message));
 }
 
 createBot();
