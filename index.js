@@ -12,10 +12,17 @@ function createBot() {
 
   bot.on('spawn', () => {
     console.log('دخل البوت إلى السيرفر بنجاح!');
+    
+    // يقفز وينحني (يركب/يجلس) باستمرار لتجنب الطرد وإبقاء الاتصال نشطاً
     setInterval(() => {
       bot.setControlState('jump', true);
-      setTimeout(() => bot.setControlState('jump', false), 500);
-    }, 30000);
+      bot.setControlState('sneak', true);
+      
+      setTimeout(() => {
+        bot.setControlState('jump', false);
+        bot.setControlState('sneak', false);
+      }, 500);
+    }, 3000);
   });
 
   bot.on('end', () => {
