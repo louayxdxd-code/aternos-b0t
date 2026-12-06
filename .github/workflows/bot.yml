@@ -5,10 +5,14 @@ on:
   schedule:
     - cron: '0 */5 * * *' # يعيد تشغيل البوت تلقائياً كل 5 ساعات
 
+concurrency:
+  group: aternos-bot
+  cancel-in-progress: true
+
 jobs:
   run-bot:
     runs-on: ubuntu-latest
-    timeout-minutes: 330 # يعمل لمدة 5 ساعات ونصف في كل جلسة
+    timeout-minutes: 290 # ينتهي قبل بدء الجدولة التالية لتجنب نسختين متزامنتين
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -16,7 +20,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Install dependencies
         run: npm install
